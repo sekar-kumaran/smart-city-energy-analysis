@@ -6,14 +6,14 @@ from pathlib import Path
 
 from app_utils.ui import section_heading, inject_theme
 
-st.set_page_config(page_title="Actionable Insights", page_icon="💡", layout="wide")
+st.set_page_config(page_title="Actionable Insights", page_icon=None, layout="wide")
 inject_theme()
 
 # Hero section
 hero_html = """
 <div class="hero">
     <div class="pill">Strategic Recommendations</div>
-    <h1>💡 Actionable Insights</h1>
+    <h1>Actionable Insights</h1>
     <p style="font-size:1.05rem;max-width:720px;line-height:1.6;">
         Transform data analysis into business action. Evidence-based strategies for grid optimization,
         renewable integration, and demand management backed by ML insights.
@@ -38,16 +38,15 @@ st.markdown(rec_html, unsafe_allow_html=True)
 
 # Renewable contribution analysis
 section_heading("Renewable energy optimization", "Maximize clean energy utilization")
-graphs_path = Path("generated_graphs")
+graphs_path = Path("graphs/analysis")
 renewable_path = graphs_path / "insights_renewable_contribution.png"
 if renewable_path.exists():
-    st.image(str(renewable_path), use_column_width=True)
+    st.image(str(renewable_path), use_container_width=True)
     
     col1, col2 = st.columns(2)
     with col1:
-        st.markdown("""
-        <div class="card">
-            <h3>🌞 Solar + Wind insights</h3>
+        st.markdown(""" <div class="card">
+            <h3>Solar + Wind insights</h3>
             <p><strong>Peak solar hours:</strong> 10 AM - 4 PM provides maximum contribution</p>
             <p><strong>Wind complement:</strong> 24/7 generation fills solar gaps (night/cloudy)</p>
             <p><strong>Penetration rate:</strong> Reaches 25-30% during optimal conditions</p>
@@ -56,9 +55,8 @@ if renewable_path.exists():
         </div>
         """, unsafe_allow_html=True)
     with col2:
-        st.markdown("""
-        <div class="card">
-            <h3>📋 Action items</h3>
+        st.markdown(""" <div class="card">
+            <h3>Action items</h3>
             <p>1. <strong>Curtailment reduction:</strong> Use ML forecasts to minimize renewable waste</p>
             <p>2. <strong>Storage dispatch:</strong> Charge 11 AM-2 PM, discharge 6-9 PM</p>
             <p>3. <strong>Capacity expansion:</strong> Add 50 MW solar for 35% penetration</p>
@@ -71,13 +69,12 @@ if renewable_path.exists():
 section_heading("Peak load management", "Reduce stress hours and costs")
 peak_path = graphs_path / "insights_peak_analysis.png"
 if peak_path.exists():
-    st.image(str(peak_path), use_column_width=True)
+    st.image(str(peak_path), use_container_width=True)
     
     col1, col2 = st.columns(2)
     with col1:
-        st.markdown("""
-        <div class="card">
-            <h3>⚡ Peak hour patterns</h3>
+        st.markdown(""" <div class="card">
+            <h3>Peak hour patterns</h3>
             <p><strong>Critical hours:</strong> 2-6 PM weekdays show highest peak frequency</p>
             <p><strong>Temperature trigger:</strong> Above 28°C, each degree adds ~18 kW load</p>
             <p><strong>Annual peaks:</strong> Top 100 hours drive 30% of capacity costs</p>
@@ -85,9 +82,8 @@ if peak_path.exists():
         </div>
         """, unsafe_allow_html=True)
     with col2:
-        st.markdown("""
-        <div class="card">
-            <h3>💰 Peak reduction strategy</h3>
+        st.markdown(""" <div class="card">
+            <h3>Peak reduction strategy</h3>
             <p>1. <strong>DR automation:</strong> Trigger programs 30 min before predicted peaks</p>
             <p>2. <strong>Industrial shifting:</strong> Move flexible loads to 10 PM - 6 AM</p>
             <p>3. <strong>HVAC pre-cooling:</strong> Lower temps 12-2 PM, coast 3-6 PM</p>
@@ -100,11 +96,10 @@ if peak_path.exists():
 section_heading("Demand response effectiveness", "Real-world DR program results")
 dr_path = graphs_path / "insights_demand_response.png"
 if dr_path.exists():
-    st.image(str(dr_path), use_column_width=True)
+    st.image(str(dr_path), use_container_width=True)
     
-    st.markdown("""
-    <div class="card">
-        <h3>📊 Demand response insights</h3>
+    st.markdown(""" <div class="card">
+        <h3>Demand response insights</h3>
         <p><strong>DR impact:</strong> When DR signal is active, average load drops by 45-60 kW (5-7% reduction)</p>
         <p><strong>Weekly patterns:</strong> Weekday loads 12% higher than weekends - target commercial DR on Mon-Fri</p>
         <p><strong>Participation rate:</strong> Current DR enrollment covers ~8% of peak load capacity</p>
@@ -118,11 +113,10 @@ if dr_path.exists():
 # Strategic action plan
 section_heading("90-day action plan", "Quick wins and long-term initiatives")
 
-tab1, tab2, tab3 = st.tabs(["⚡ Quick wins (30 days)", "🎯 Medium-term (90 days)", "🚀 Strategic (6-12 months)"])
+tab1, tab2, tab3 = st.tabs(["Quick wins (30 days)", "Medium-term (90 days)", "Strategic (6-12 months)"])
 
 with tab1:
-    st.markdown("""
-    ### Immediate actions (Days 1-30)
+    st.markdown(""" ### Immediate actions (Days 1-30)
     
     <div class="hero-grid">
         <div class="story-card">
@@ -153,8 +147,7 @@ with tab1:
     """, unsafe_allow_html=True)
 
 with tab2:
-    st.markdown("""
-    ### Medium-term initiatives (Days 31-90)
+    st.markdown(""" ### Medium-term initiatives (Days 31-90)
     
     <div class="hero-grid">
         <div class="story-card">
@@ -185,8 +178,7 @@ with tab2:
     """, unsafe_allow_html=True)
 
 with tab3:
-    st.markdown("""
-    ### Strategic initiatives (Months 3-12)
+    st.markdown(""" ### Strategic initiatives (Months 3-12)
     
     <div class="hero-grid">
         <div class="story-card">
@@ -236,7 +228,7 @@ st.markdown(metrics_html, unsafe_allow_html=True)
 
 st.markdown("""
 <div class="card">
-    <h3>📈 Tracking & reporting</h3>
+    <h3>Tracking & reporting</h3>
     <p><strong>Weekly:</strong> DR event summaries, peak forecasts, renewable utilization</p>
     <p><strong>Monthly:</strong> Cost savings, forecast accuracy, customer participation rates</p>
     <p><strong>Quarterly:</strong> Strategic KPIs, ROI analysis, program expansion metrics</p>
@@ -244,4 +236,4 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
-st.caption("💡 Actionable Insights | Data-driven grid optimization | © 2025 Smart City Energy Intelligence")
+st.caption("Actionable Insights | Data-driven grid optimization | © 2025 Smart City Energy Intelligence")

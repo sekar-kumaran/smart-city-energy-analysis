@@ -18,14 +18,14 @@ from app_utils.data_access import (
 )
 from app_utils.ui import section_heading, inject_theme
 
-st.set_page_config(page_title="Modeling Lab", page_icon="🤖", layout="wide")
+st.set_page_config(page_title="Modeling Lab", page_icon=None, layout="wide")
 inject_theme()
 
 # Hero section
 hero_html = """
 <div class="hero">
     <div class="pill">ML Operations</div>
-    <h1>🤖 Machine Learning Models Lab</h1>
+    <h1>Machine Learning Models Lab</h1>
     <p style="font-size:1.05rem;max-width:720px;line-height:1.6;">
         Train models, load saved models, and make predictions on smart city energy consumption.
         Compare model performance and explore feature importance for load forecasting.
@@ -43,7 +43,7 @@ if MODELS_DIR.exists():
         try:
             model_data = joblib.load(model_file)
             if isinstance(model_data, dict) and "model" in model_data:
-                model_name = model_file.stem.replace("simple_", "").replace("_", " ").title()
+                model_name = model_file.stem.replace("simple_", "").replace("_", "").title()
                 available_models[model_name] = {
                     "file": model_file,
                     "data": model_data
@@ -88,7 +88,7 @@ features = model_artifact.get("features", [])
 target = model_artifact.get("target", "Electricity Load")
 
 st.markdown(f"""<div class="card">
-<h3>📋 Model details</h3>
+<h3>Model details</h3>
 <p><strong>Algorithm:</strong> {type(model).__name__}</p>
 <p><strong>Target variable:</strong> {target}</p>
 <p><strong>Features count:</strong> {len(features)}</p>
@@ -96,7 +96,7 @@ st.markdown(f"""<div class="card">
 </div>""", unsafe_allow_html=True)
 
 # Tabs for different modes
-tab_batch, tab_interactive = st.tabs(["📊 Batch Evaluation", "🎛️ Interactive Prediction Lab"])
+tab_batch, tab_interactive = st.tabs(["Batch Evaluation", "Interactive Prediction Lab"])
 
 with tab_batch:
     # Load data and make predictions
@@ -206,13 +206,11 @@ with tab_batch:
                 xaxis_title="Observation",
                 yaxis_title=f"{target} (kW)",
                 height=400,
-                hovermode='x unified'
-            )
+                hovermode='x unified' )
             st.plotly_chart(fig_pred, use_container_width=True)
 
-            st.markdown("""
-            <div class="card">
-                <h3>📊 Prediction quality insights</h3>
+            st.markdown(""" <div class="card">
+                <h3>Prediction quality insights</h3>
                 <p>• <strong>Close tracking:</strong> Predicted values closely follow actual consumption patterns</p>
                 <p>• <strong>Peak capture:</strong> Model successfully identifies peak load events</p>
                 <p>• <strong>Error magnitude:</strong> Most predictions within 5% of actual values</p>
@@ -231,8 +229,7 @@ with tab_batch:
                     opacity=0.6,
                     color='Error',
                     color_continuous_scale='RdYlGn_r',
-                    title="Actual vs Predicted Scatter"
-                )
+                    title="Actual vs Predicted Scatter" )
                 # Add perfect prediction line
                 min_val = min(sample_results[target].min(), sample_results['Predicted'].min())
                 max_val = max(sample_results[target].max(), sample_results['Predicted'].max())
@@ -279,14 +276,12 @@ with tab_batch:
                     orientation='h',
                     title="Top 15 Feature Importances",
                     color='Importance',
-                    color_continuous_scale='Viridis'
-                )
+                    color_continuous_scale='Viridis' )
                 fig_importance.update_layout(height=500, showlegend=False)
                 st.plotly_chart(fig_importance, use_container_width=True)
                 
-                st.markdown("""
-                <div class="card">
-                    <h3>🎯 Feature importance insights</h3>
+                st.markdown(""" <div class="card">
+                    <h3>Feature importance insights</h3>
                     <p>• <strong>Lag features dominate:</strong> Historical load (lag_48, lag_24) are strongest predictors</p>
                     <p>• <strong>Rolling statistics:</strong> 2-hour rolling mean/std capture short-term trends</p>
                     <p>• <strong>Weather impact:</strong> Temperature and solar irradiance significantly influence load</p>
@@ -301,11 +296,10 @@ with tab_batch:
 
             csv_data = results_df.to_csv(index=False).encode('utf-8')
             st.download_button(
-                label="📥 Download Predictions CSV",
+                label=" Download Predictions CSV",
                 data=csv_data,
                 file_name=f"predictions_{selected_model_name.replace(' ', '_').lower()}.csv",
-                mime="text/csv"
-            )
+                mime="text/csv" )
 
         except Exception as e:
             st.error(f"Error loading data or making predictions: {e}")
@@ -314,9 +308,8 @@ with tab_batch:
             st.stop()
 
 with tab_interactive:
-    st.markdown("""
-    <div class="card">
-        <h3>🎛️ What-If Analysis</h3>
+    st.markdown(""" <div class="card">
+        <h3>What-If Analysis</h3>
         <p>Simulate how changes in weather or time affect energy demand. 
         Select a historical timestamp to load its context (lag features), then modify the drivers to see the impact.</p>
     </div>
@@ -373,24 +366,24 @@ with tab_interactive:
         col_in1, col_in2, col_in3, col_in4 = st.columns(4)
         
         with col_in1:
-            st.markdown("#### 🌤️ Weather")
+            st.markdown("#### Weather")
             temp_input = st.slider("Temperature (°C)", min_value=-10.0, max_value=45.0, value=float(base_row.get("Temperature (°C)", 20.0)))
             humidity_input = st.slider("Humidity (%)", min_value=0.0, max_value=100.0, value=float(base_row.get("Humidity (%)", 50.0)))
             
         with col_in2:
-            st.markdown("#### ⚡ Generation")
+            st.markdown("#### Generation")
             solar_input = st.slider("Solar PV (kW)", min_value=0.0, max_value=600.0, value=float(base_row.get("Solar PV Output (kW)", 0.0)))
             wind_input = st.slider("Wind Power (kW)", min_value=0.0, max_value=1000.0, value=float(base_row.get("Wind Power Output (kW)", 0.0)))
             
         with col_in3:
-            st.markdown("#### 🕰️ Past Load")
+            st.markdown("#### Past Load")
             # Lags
             lag_1h_input = st.number_input("Lag 1h (kW)", min_value=0.0, max_value=5000.0, value=float(base_row.get("load_lag_1h", 0.0)))
             lag_2h_input = st.number_input("Lag 2h (kW)", min_value=0.0, max_value=5000.0, value=float(base_row.get("load_lag_2h", 0.0)))
             lag_6h_input = st.number_input("Lag 6h (kW)", min_value=0.0, max_value=5000.0, value=float(base_row.get("load_lag_6h", 0.0)))
 
         with col_in4:
-            st.markdown("#### 📈 Trends")
+            st.markdown("#### Trends")
             # Rolling stats
             roll_mean_6h_input = st.number_input("Roll Mean 6h", min_value=0.0, max_value=5000.0, value=float(base_row.get("load_roll_mean_6h", 0.0)))
             roll_mean_12h_input = st.number_input("Roll Mean 12h", min_value=0.0, max_value=5000.0, value=float(base_row.get("load_roll_mean_12h", 0.0)))
@@ -442,7 +435,7 @@ with tab_interactive:
             proxy_load = input_row.get("load_lag_1h", 400.0) # Default to 400 if missing
             if proxy_load == 0: proxy_load = 1.0
             input_row["renewable_penetration"] = (solar_input + wind_input) / proxy_load
-            st.caption("⚠️ 'Renewable Penetration' estimated using Lagged Load (1h) to avoid circular dependency.")
+            st.caption("'Renewable Penetration' estimated using Lagged Load (1h) to avoid circular dependency.")
             
         # Create DataFrame for prediction (1 row)
         X_input = pd.DataFrame([input_row])
@@ -500,4 +493,4 @@ with tab_interactive:
             st.error(f"Prediction failed: {e}")
             st.write("Missing columns:", [c for c in features if c not in X_input.columns])
 
-st.caption("🤖 ML Models Lab | Navigate to Actionable Insights for business recommendations →")
+st.caption("ML Models Lab | Navigate to Actionable Insights for business recommendations →")

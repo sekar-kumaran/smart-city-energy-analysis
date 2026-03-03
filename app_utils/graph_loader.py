@@ -2,7 +2,6 @@
 Graph Loader Utility for Streamlit Application
 Provides easy access to all generated graphs organized by analysis type
 """
-
 from pathlib import Path
 from typing import Dict, List
 import streamlit as st
@@ -10,7 +9,7 @@ import streamlit as st
 
 class GraphLoader:
     """Utility class to load and organize generated analysis graphs."""
-    
+
     def __init__(self, base_path: str = "generated_graphs"):
         """Initialize the graph loader with the base path to graphs."""
         self.base_path = Path(base_path)
@@ -18,10 +17,9 @@ class GraphLoader:
         self.bivariate_path = self.base_path / "bivariate"
         self.multivariate_path = self.base_path / "multivariate"
         self.advanced_path = self.base_path / "advanced"
-        
+
     def get_graph_path(self, category: str, graph_number: int) -> Path:
-        """
-        Get the path to a specific graph.
+        """ Get the path to a specific graph.
         
         Args:
             category: One of 'univariate', 'bivariate', 'multivariate', 'advanced'
@@ -49,8 +47,7 @@ class GraphLoader:
         return None
     
     def get_all_graphs(self, category: str = None) -> Dict[str, List[Path]]:
-        """
-        Get all graphs, optionally filtered by category.
+        """ Get all graphs, optionally filtered by category.
         
         Args:
             category: Optional category filter
@@ -77,25 +74,23 @@ class GraphLoader:
             'advanced': sorted(self.advanced_path.glob("*.png"))
         }
     
-    def display_graph(self, category: str, graph_number: int, caption: str = None, use_column_width: bool = True):
-        """
-        Display a graph in Streamlit.
+    def display_graph(self, category: str, graph_number: int, caption: str = None, use_container_width: bool = True):
+        """ Display a graph in Streamlit.
         
         Args:
             category: Graph category
             graph_number: Graph number
             caption: Optional caption for the graph
-            use_column_width: Use full column width (compatibility parameter)
+            use_container_width: Use full container width
         """
         graph_path = self.get_graph_path(category, graph_number)
         if graph_path and graph_path.exists():
-            st.image(str(graph_path), caption=caption, use_column_width=use_column_width)
+            st.image(str(graph_path), caption=caption, use_container_width=use_container_width)
         else:
             st.error(f"Graph not found: {category} #{graph_number}")
     
     def display_category(self, category: str, columns: int = 2):
-        """
-        Display all graphs from a category in a grid layout.
+        """ Display all graphs from a category in a grid layout.
         
         Args:
             category: The category to display
@@ -116,11 +111,10 @@ class GraphLoader:
                     with col:
                         # Extract title from filename
                         title = graph_path.stem.replace('_', ' ').title()
-                        st.image(str(graph_path), caption=title, use_column_width=True)
+                        st.image(str(graph_path), caption=title, use_container_width=True)
     
     def get_graph_info(self) -> Dict:
-        """
-        Get information about all available graphs.
+        """ Get information about all available graphs.
         
         Returns:
             Dictionary with graph statistics
@@ -174,8 +168,7 @@ GRAPH_METADATA = {
 
 
 def get_graph_description(graph_number: int) -> Dict:
-    """
-    Get metadata for a specific graph by number.
+    """ Get metadata for a specific graph by number.
     
     Args:
         graph_number: The graph number (1-27)

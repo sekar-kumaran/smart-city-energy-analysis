@@ -15,7 +15,7 @@ from app_utils.data_access import (
 )
 from app_utils.ui import section_heading, inject_theme
 
-st.set_page_config(page_title="Data Quality", page_icon="✨", layout="wide")
+st.set_page_config(page_title="Data Quality", page_icon=None, layout="wide")
 inject_theme()
 
 overview = dataset_overview()
@@ -27,7 +27,7 @@ quality_score = max(0.0, 100 - overview["missing_pct"] - duplicate_share)
 hero_html = f"""
 <div class="hero">
     <div class="pill">Data Integrity</div>
-    <h1>✨ Data Quality</h1>
+    <h1>Data Quality</h1>
     <p style="font-size:1.05rem;max-width:720px;line-height:1.6;">
         Comprehensive data quality analysis covering completeness, consistency, and accuracy. 
         Our cleaning pipeline transforms raw data into analysis-ready format.
@@ -51,14 +51,13 @@ st.markdown(insight_html, unsafe_allow_html=True)
 
 # Completeness visualization
 section_heading("Data completeness analysis", "Feature-level completeness assessment")
-graphs_path = Path("generated_graphs")
+graphs_path = Path("graphs/analysis")
 completeness_path = graphs_path / "quality_completeness.png"
 if completeness_path.exists():
-    st.image(str(completeness_path), use_column_width=True)
+    st.image(str(completeness_path), use_container_width=True)
     col1, col2 = st.columns(2)
     with col1:
-        st.markdown("""
-        <div class="card">
+        st.markdown(""" <div class="card">
             <h3>Completeness insights</h3>
             <p>• Green bars (100%): Perfect data quality, no missing values</p>
             <p>• Orange bars (95-99%): Good quality with minimal gaps</p>
@@ -67,8 +66,7 @@ if completeness_path.exists():
         </div>
         """, unsafe_allow_html=True)
     with col2:
-        st.markdown("""
-        <div class="card">
+        st.markdown(""" <div class="card">
             <h3>Quality actions</h3>
             <p>• Features above 95% threshold are model-ready</p>
             <p>• Missing values handled via forward fill or interpolation</p>
@@ -81,10 +79,9 @@ if completeness_path.exists():
 section_heading("Distribution quality check", "Key feature distributions post-cleaning")
 distributions_path = graphs_path / "quality_distributions.png"
 if distributions_path.exists():
-    st.image(str(distributions_path), use_column_width=True)
-    st.markdown("""
-    <div class="card">
-        <h3>📊 Distribution analysis</h3>
+    st.image(str(distributions_path), use_container_width=True)
+    st.markdown(""" <div class="card">
+        <h3>Distribution analysis</h3>
         <p><strong>Temperature:</strong> Normal distribution centered around city's average climate (~20°C)</p>
         <p><strong>Humidity:</strong> Right-skewed distribution typical of continental climate patterns</p>
         <p><strong>Solar PV:</strong> Daytime generation shows expected diurnal pattern with zero overnight values</p>
@@ -97,8 +94,7 @@ if distributions_path.exists():
 section_heading("Cleaning pipeline", "Transformation steps applied to raw data")
 col1, col2 = st.columns(2)
 with col1:
-    st.markdown("""
-    <div class="card">
+    st.markdown(""" <div class="card">
         <h3>Data cleaning steps</h3>
         """, unsafe_allow_html=True)
     for idx, step in enumerate(cleaning_steps(), 1):
@@ -107,16 +103,14 @@ with col1:
 
 with col2:
     clean_pct = max(0.0, 100 - overview["missing_pct"])
-    st.markdown(f"""
-    <div class="card">
+    st.markdown(f""" <div class="card">
         <h3>Cleaning results</h3>
         <p><strong>Clean data percentage:</strong> {clean_pct:.1f}%</p>
         <br/>
     </div>
     """, unsafe_allow_html=True)
     st.progress(clean_pct / 100)
-    st.markdown(f"""
-    <div class="diamond-grid">
+    st.markdown(f""" <div class="diamond-grid">
         <div class="diamond-card"><div class="label">Pre-cleaning</div><div class="metric">{overview['missing_pct']:.1f}% missing</div></div>
         <div class="diamond-card"><div class="label">Post-cleaning</div><div class="metric">{clean_pct:.1f}% complete</div></div>
     </div>
@@ -124,15 +118,14 @@ with col2:
 
 # Detailed quality analysis
 section_heading("Detailed quality analysis", "Deep-dive into feature quality")
-tabs = st.tabs(["📉 Missingness", "🔍 Feature inspector", "⚡ Outlier analysis"])
+tabs = st.tabs(["Missingness", "Feature inspector", "Outlier analysis"])
 
 missing = missing_profile()
 with tabs[0]:
     st.markdown("### Missingness by feature")
     if len(missing) > 0:
         st.bar_chart(missing.set_index("feature").head(15)["missing_percent"])
-        st.markdown("""
-        <div class="card">
+        st.markdown(""" <div class="card">
             <h3>Interpretation</h3>
             <p>• Bar height represents percentage of missing values</p>
             <p>• Features with minimal bars have excellent completeness</p>
@@ -140,7 +133,7 @@ with tabs[0]:
         </div>
         """, unsafe_allow_html=True)
     else:
-        st.success("✓ No missing data detected - excellent quality!")
+        st.success(" No missing data detected - excellent quality!")
 
 with tabs[1]:
     st.markdown("### Feature-level inspection")
@@ -205,8 +198,7 @@ with tabs[2]:
     if feature_selection:
         outliers = outlier_table(feature_selection)
         st.dataframe(outliers, use_container_width=True)
-        st.markdown("""
-        <div class="card">
+        st.markdown(""" <div class="card">
             <h3>Outlier handling</h3>
             <p>• IQR method: Outliers defined as values beyond Q1 - 1.5×IQR or Q3 + 1.5×IQR</p>
             <p>• Capping strategy: Outliers capped to bounds rather than removed</p>

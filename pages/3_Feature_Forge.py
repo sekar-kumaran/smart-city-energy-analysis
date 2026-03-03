@@ -13,14 +13,14 @@ from app_utils.data_access import (
 )
 from app_utils.ui import section_heading, inject_theme
 
-st.set_page_config(page_title="Feature Forge", page_icon="🔧", layout="wide")
+st.set_page_config(page_title="Feature Forge", page_icon=None, layout="wide")
 inject_theme()
 
 # Hero section
 hero_html = """
 <div class="hero">
     <div class="pill">Feature Engineering</div>
-    <h1>🔧 Feature Forge</h1>
+    <h1>Feature Forge</h1>
     <p style="font-size:1.05rem;max-width:720px;line-height:1.6;">
         Transform raw data into powerful predictive features. Discover temporal patterns,
         correlations, and engineered signals that drive accurate load forecasting.
@@ -35,25 +35,25 @@ section_heading("Engineered features", "Transform raw data into ML-ready signals
 feature_categories = """
 <div class="hero-grid">
     <div class="story-card">
-        <h3>📅 Temporal features</h3>
+        <h3>Temporal features</h3>
         <p><strong>Time-based:</strong> Hour, day of week, month, season, week number</p>
         <p><strong>Calendars:</strong> Holiday flags, weekend indicators, business day markers</p>
         <p><strong>Value:</strong> Capture daily and seasonal consumption patterns</p>
     </div>
     <div class="story-card">
-        <h3>📊 Lag features</h3>
+        <h3>Lag features</h3>
         <p><strong>Historical values:</strong> 30-min, 1-hour, 24-hour, 48-hour lags</p>
         <p><strong>Purpose:</strong> Yesterday's load predicts today's consumption</p>
         <p><strong>Importance:</strong> lag_48 is the #1 predictor (28% importance)</p>
     </div>
     <div class="story-card">
-        <h3>📈 Rolling statistics</h3>
+        <h3>Rolling statistics</h3>
         <p><strong>2-hour windows:</strong> Rolling mean and standard deviation</p>
         <p><strong>Trend capture:</strong> Smooths noise while preserving signal</p>
         <p><strong>Volatility:</strong> Standard deviation identifies unstable periods</p>
     </div>
     <div class="story-card">
-        <h3>🌍 Contextual features</h3>
+        <h3>Contextual features</h3>
         <p><strong>Weather:</strong> Temperature, humidity, solar irradiance blending</p>
         <p><strong>Renewable:</strong> Solar + wind generation combined signals</p>
         <p><strong>Grid stress:</strong> Net load and transformer stress indicators</p>
@@ -83,7 +83,7 @@ with st.spinner("Loading engineered features..."):
         if cleaned_path.exists():
             df = pd.read_csv(cleaned_path, nrows=50_000)
             df["Timestamp"] = pd.to_datetime(df["Timestamp"])
-            st.success(f"✅ Loaded {len(df):,} rows from cleaned dataset")
+            st.success(f" Loaded {len(df):,} rows from cleaned dataset")
         else:
             # Fallback to model_ready_frame
             df = model_ready_frame(limit=50_000)
@@ -94,13 +94,12 @@ with st.spinner("Loading engineered features..."):
 
 # Feature correlation
 section_heading("Feature correlation analysis", "Relationship discovery")
-graphs_path = Path("generated_graphs")
+graphs_path = Path("graphs/analysis")
 correlation_path = graphs_path / "feature_correlation.png"
 if correlation_path.exists():
-    st.image(str(correlation_path), use_column_width=True)
-    st.markdown("""
-    <div class="card">
-        <h3>🔍 Correlation insights</h3>
+    st.image(str(correlation_path), use_container_width=True)
+    st.markdown(""" <div class="card">
+        <h3>Correlation insights</h3>
         <p><strong>Temperature-Load:</strong> Strong positive correlation (0.65) confirms cooling/heating demand impact</p>
         <p><strong>Solar-Irradiance:</strong> Perfect correlation (0.95+) validates sensor consistency</p>
         <p><strong>EV-Battery:</strong> Moderate correlation shows charging coordination with storage</p>
@@ -113,11 +112,10 @@ if correlation_path.exists():
 section_heading("Seasonal load patterns", "How consumption varies by season")
 seasonal_path = graphs_path / "feature_seasonal_patterns.png"
 if seasonal_path.exists():
-    st.image(str(seasonal_path), use_column_width=True)
+    st.image(str(seasonal_path), use_container_width=True)
     col1, col2 = st.columns(2)
     with col1:
-        st.markdown("""
-        <div class="card">
+        st.markdown(""" <div class="card">
             <h3>Seasonal insights</h3>
             <p>• <strong>Summer peaks:</strong> Cooling demand drives afternoon load spikes</p>
             <p>• <strong>Winter patterns:</strong> Morning/evening heating creates dual peaks</p>
@@ -126,8 +124,7 @@ if seasonal_path.exists():
         </div>
         """, unsafe_allow_html=True)
     with col2:
-        st.markdown("""
-        <div class="card">
+        st.markdown(""" <div class="card">
             <h3>Business applications</h3>
             <p>• <strong>DR programs:</strong> Target summer afternoons (2-6 PM)</p>
             <p>• <strong>Capacity planning:</strong> Size for summer peak + 15% margin</p>
@@ -140,10 +137,9 @@ if seasonal_path.exists():
 section_heading("Temporal feature analysis", "Impact of time-based features")
 lag_path = graphs_path / "feature_lag_analysis.png"
 if lag_path.exists():
-    st.image(str(lag_path), use_column_width=True)
-    st.markdown("""
-    <div class="card">
-        <h3>📊 Temporal pattern insights</h3>
+    st.image(str(lag_path), use_container_width=True)
+    st.markdown(""" <div class="card">
+        <h3>Temporal pattern insights</h3>
         <p><strong>Temperature relationship:</strong> Clear positive correlation - higher temps drive higher loads (cooling)</p>
         <p><strong>Hourly variability:</strong> Boxplot reveals consistent daily pattern with predictable peak hours</p>
         <p><strong>Load stability:</strong> IQR (box height) shows normal operational variability across hours</p>
@@ -194,8 +190,7 @@ if len(df) > 0:
             opacity=0.5,
             color=feature_y,
             color_continuous_scale='Viridis',
-            title=f"{feature_x} vs {feature_y}"
-        )
+            title=f"{feature_x} vs {feature_y}" )
         fig.update_layout(height=450)
         st.plotly_chart(fig, use_container_width=True)
 else:
@@ -208,13 +203,12 @@ display_cols = [col for col in df.columns if any(x in col.lower() for x in ['tim
 if display_cols:
     st.dataframe(df[display_cols[:15]].head(100), use_container_width=True)
     
-    st.markdown(f"""
-    <div class="diamond-grid">
+    st.markdown(f""" <div class="diamond-grid">
         <div class="diamond-card"><div class="label">Total features</div><div class="metric">{len(df.columns)}</div></div>
         <div class="diamond-card"><div class="label">Engineered</div><div class="metric">{len([c for c in df.columns if any(x in c for x in ['lag_', 'rolling_'])])}</div></div>
         <div class="diamond-card"><div class="label">Observations</div><div class="metric">{len(df):,}</div></div>
-        <div class="diamond-card"><div class="label">Ready for ML</div><div class="metric">✅ Yes</div></div>
+        <div class="diamond-card"><div class="label">Ready for ML</div><div class="metric"> Yes</div></div>
     </div>
     """, unsafe_allow_html=True)
 
-st.caption("🔧 Feature Forge complete | Navigate to Modeling Lab to train models with these features →")
+st.caption("Feature Forge complete | Navigate to Modeling Lab to train models with these features →")

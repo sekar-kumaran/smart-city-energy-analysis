@@ -18,7 +18,7 @@ from app_utils.data_access import (
 )
 from app_utils.ui import section_heading, inject_theme
 
-st.set_page_config(page_title="Data Pulse", page_icon="📊", layout="wide")
+st.set_page_config(page_title="Data Pulse", page_icon=None, layout="wide")
 inject_theme()
 
 overview = dataset_overview()
@@ -28,7 +28,7 @@ kpis = compute_kpis()
 hero_html = f"""
 <div class="hero">
     <div class="pill">Dataset Intelligence</div>
-    <h1>📊 Data Pulse</h1>
+    <h1>Data Pulse</h1>
     <p style="font-size:1.05rem;max-width:720px;line-height:1.6;">
         Complete dataset summary with 72,960 observations spanning smart city energy consumption,
         renewable generation, weather patterns, and mobility indicators.
@@ -66,14 +66,13 @@ st.markdown(insight_html, unsafe_allow_html=True)
 
 # Load distribution visualization
 section_heading("Load distribution analysis", "Understanding consumption patterns")
-graphs_path = Path("generated_graphs")
+graphs_path = Path("graphs/analysis")
 load_overview_path = graphs_path / "main_load_overview.png"
 if load_overview_path.exists():
-    st.image(str(load_overview_path), use_column_width=True)
+    st.image(str(load_overview_path), use_container_width=True)
     col1, col2 = st.columns(2)
     with col1:
-        st.markdown("""
-        <div class="card">
+        st.markdown(""" <div class="card">
             <h3>Distribution insights</h3>
             <p>• Load follows normal distribution with slight right skew</p>
             <p>• Mean and median are closely aligned, indicating balanced data</p>
@@ -82,8 +81,7 @@ if load_overview_path.exists():
         </div>
         """, unsafe_allow_html=True)
     with col2:
-        st.markdown("""
-        <div class="card">
+        st.markdown(""" <div class="card">
             <h3>Business impact</h3>
             <p>• Predictable load patterns enable proactive grid management</p>
             <p>• Outlier removal improves forecast accuracy</p>
@@ -96,10 +94,9 @@ if load_overview_path.exists():
 section_heading("24-hour load profile", "Daily consumption rhythm")
 hourly_pattern_path = graphs_path / "main_hourly_pattern.png"
 if hourly_pattern_path.exists():
-    st.image(str(hourly_pattern_path), use_column_width=True)
-    st.markdown("""
-    <div class="card">
-        <h3>📊 Pattern analysis</h3>
+    st.image(str(hourly_pattern_path), use_container_width=True)
+    st.markdown(""" <div class="card">
+        <h3>Pattern analysis</h3>
         <p><strong>Morning ramp:</strong> Load increases sharply between 6-9 AM as commercial and industrial facilities activate</p>
         <p><strong>Peak hours:</strong> Maximum consumption occurs during business hours (9 AM - 6 PM)</p>
         <p><strong>Evening decline:</strong> Gradual decrease after 7 PM as operations wind down</p>
@@ -118,8 +115,7 @@ with col1:
 
 with col2:
     st.markdown(
-        f"""
-        <div class="diamond-grid">
+        f""" <div class="diamond-grid">
             <div class="diamond-card"><div class="label">Total rows</div><div class="metric">{overview['rows']:,}</div></div>
             <div class="diamond-card"><div class="label">Features</div><div class="metric">{overview['columns']}</div></div>
             <div class="diamond-card"><div class="label">Time span</div><div class="metric">{(overview['time_end'] - overview['time_start']).days} days</div></div>
@@ -142,11 +138,10 @@ with col2:
 section_heading("Energy source contribution", "Average power by source")
 energy_mix_path = graphs_path / "main_energy_mix.png"
 if energy_mix_path.exists():
-    st.image(str(energy_mix_path), use_column_width=True)
+    st.image(str(energy_mix_path), use_container_width=True)
     col1, col2 = st.columns(2)
     with col1:
-        st.markdown("""
-        <div class="card">
+        st.markdown(""" <div class="card">
             <h3>Source breakdown</h3>
             <p>• Grid load represents total consumption demand</p>
             <p>• Solar PV provides daytime renewable contribution</p>
@@ -155,8 +150,7 @@ if energy_mix_path.exists():
         </div>
         """, unsafe_allow_html=True)
     with col2:
-        st.markdown("""
-        <div class="card">
+        st.markdown(""" <div class="card">
             <h3>Strategic implications</h3>
             <p>• Renewable penetration reduces grid dependency</p>
             <p>• Net load variability drives storage requirements</p>
@@ -168,8 +162,7 @@ if energy_mix_path.exists():
 # Feature grouping
 section_heading("Feature organization", "Logical grouping for analysis")
 st.markdown(
-    """
-    <div class="diamond-grid">
+    """ <div class="diamond-grid">
         <div class="diamond-card"><div class="label">Generation</div><div class="metric">Solar · Wind · Battery</div></div>
         <div class="diamond-card"><div class="label">Demand</div><div class="metric">Load · EV · Transit</div></div>
         <div class="diamond-card"><div class="label">Weather</div><div class="metric">Temp · Humidity · Wind</div></div>
@@ -181,10 +174,9 @@ st.markdown(
 
 # Detailed views
 section_heading("Data quality views", "Technical and business perspectives")
-simple, technical = st.tabs(["📋 Business view", "🔬 Technical view"])
+simple, technical = st.tabs(["Business view", "Technical view"])
 with simple:
-    st.markdown("""
-    <div class="card">
+    st.markdown(""" <div class="card">
         <h3>Why this dataset matters</h3>
         <p>• Comprehensive coverage of smart city energy ecosystem</p>
         <p>• Real-world data enables accurate operational planning</p>
@@ -195,11 +187,11 @@ with simple:
     
     st.markdown("### Data preparation highlights")
     for item in cleaning_steps()[:5]:
-        st.markdown(f"✓ {item}")
+        st.markdown(f" {item}")
     
     st.markdown("### Engineered features")
     for item in engineered_features()[:6]:
-        st.markdown(f"🔧 {item}")
+        st.markdown(f" {item}")
 
 with technical:
     st.markdown("### Statistical summary")
@@ -232,8 +224,7 @@ if numeric_cols:
     with col2:
         col_data = preview[col_choice].dropna()
         st.markdown(
-            f"""
-            <div class="diamond-grid">
+            f""" <div class="diamond-grid">
                 <div class="diamond-card"><div class="label">Mean</div><div class="metric">{col_data.mean():.2f}</div></div>
                 <div class="diamond-card"><div class="label">Median</div><div class="metric">{col_data.median():.2f}</div></div>
                 <div class="diamond-card"><div class="label">Std Dev</div><div class="metric">{col_data.std():.2f}</div></div>

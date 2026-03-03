@@ -15,9 +15,7 @@ _DATASET_PATH = Path(__file__).resolve().parents[1] / "data" / _DATASET_NAME
 def _ensure_dataset_exists() -> None:
     if not _DATASET_PATH.exists():
         raise FileNotFoundError(
-            f"Dataset {_DATASET_NAME} was not found at {_DATASET_PATH}. "
-            "Double-check the data directory before launching the dashboard."
-        )
+            f"Dataset {_DATASET_NAME} was not found at {_DATASET_PATH}. " "Double-check the data directory before launching the dashboard." )
 
 
 @st.cache_data(show_spinner=False)
@@ -32,7 +30,6 @@ def load_data(limit: Optional[int] = None, usecols: Optional[Iterable[str]] = No
         Optional iterable of column names to pull from disk. This saves memory for
         pages that only need a subset of fields.
     """
-
     _ensure_dataset_exists()
     kwargs: dict[str, object] = {}
     if limit is not None:
@@ -54,7 +51,6 @@ def load_data(limit: Optional[int] = None, usecols: Optional[Iterable[str]] = No
 @st.cache_data(show_spinner=False)
 def compute_kpis(sample_rows: int = 5000) -> dict[str, float]:
     """Return lightweight KPI style aggregates for hero metrics."""
-
     df = load_data(limit=sample_rows)
     metrics = {
         "avg_load": float(df.get("Electricity Load", pd.Series(dtype=float)).mean()),
@@ -69,7 +65,6 @@ def compute_kpis(sample_rows: int = 5000) -> dict[str, float]:
 @st.cache_data(show_spinner=False)
 def missing_profile(limit: Optional[int] = None) -> pd.DataFrame:
     """Compute the percentage of missing values per column."""
-
     df = load_data(limit=limit)
     summary = (
         df.isna()
@@ -86,7 +81,6 @@ def missing_profile(limit: Optional[int] = None) -> pd.DataFrame:
 @st.cache_data(show_spinner=False)
 def time_coverage(limit: Optional[int] = None) -> dict[str, pd.Timestamp]:
     """Return the first and last timestamps present in the dataset."""
-
     df = load_data(limit=limit, usecols=["Timestamp"])
     return {
         "start": df["Timestamp"].min(),
@@ -97,7 +91,6 @@ def time_coverage(limit: Optional[int] = None) -> dict[str, pd.Timestamp]:
 
 def format_number(value: float) -> str:
     """Pretty-print helper for Streamlit metric components."""
-
     if value is None:
         return "N/A"
     if abs(value) >= 1_000_000:
@@ -110,7 +103,6 @@ def format_number(value: float) -> str:
 @st.cache_data(show_spinner=False)
 def dataset_shape() -> dict[str, int]:
     """Return full dataset row/column counts without loading every column into memory."""
-
     _ensure_dataset_exists()
     with _DATASET_PATH.open("r", encoding="utf-8", errors="ignore") as handle:
         rows = sum(1 for _ in handle) - 1  # subtract header
@@ -121,7 +113,6 @@ def dataset_shape() -> dict[str, int]:
 @st.cache_data(show_spinner=False)
 def dataset_overview(sample_rows: int = 200_000) -> dict[str, object]:
     """High-level stats used for hero panels and summary callouts."""
-
     df = load_data(limit=sample_rows)
     coverage = time_coverage(limit=sample_rows)
     shape = dataset_shape()
@@ -138,7 +129,6 @@ def dataset_overview(sample_rows: int = 200_000) -> dict[str, object]:
 @st.cache_data(show_spinner=False)
 def energy_mix(sample_rows: int = 100_000) -> pd.DataFrame:
     """Average contribution of each generation source."""
-
     df = load_data(limit=sample_rows)
     source_columns = {
         "Solar PV Output (kW)": "Solar",
@@ -172,7 +162,6 @@ def categorical_columns(limit: int = 20_000) -> list[str]:
 
 def cleaning_steps() -> list[str]:
     """Narrative describing the data cleaning process used in the notebook."""
-
     return [
         "Replaced negative electricity load readings with zero to preserve physical meaning.",
         "Applied IQR-based capping to critical numeric features (load, PV, wind, transformer).",
@@ -194,7 +183,6 @@ def engineered_features() -> list[str]:
 @st.cache_data(show_spinner=False)
 def model_ready_frame(limit: int = 150_000) -> pd.DataFrame:
     """Return a chronologically ordered frame with lagged features ready for modeling."""
-
     base_cols = [
         "Timestamp",
         "Electricity Load",
