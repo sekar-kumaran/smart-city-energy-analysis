@@ -66,7 +66,7 @@ st.markdown(insight_html, unsafe_allow_html=True)
 
 # Load distribution visualization
 section_heading("Load distribution analysis", "Understanding consumption patterns")
-graphs_path = Path("graphs/analysis")
+graphs_path = Path("graphs")
 load_overview_path = graphs_path / "main_load_overview.png"
 if load_overview_path.exists():
     st.image(str(load_overview_path), use_container_width=True)

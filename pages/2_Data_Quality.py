@@ -51,7 +51,7 @@ st.markdown(insight_html, unsafe_allow_html=True)
 
 # Completeness visualization
 section_heading("Data completeness analysis", "Feature-level completeness assessment")
-graphs_path = Path("graphs/analysis")
+graphs_path = Path("graphs")
 completeness_path = graphs_path / "quality_completeness.png"
 if completeness_path.exists():
     st.image(str(completeness_path), use_container_width=True)

@@ -79,6 +79,7 @@ st.markdown(roi_html, unsafe_allow_html=True)
 section_heading("Strategic Insights", "Data-driven conclusions for decision makers")
 
 graphs_path = Path("graphs/analysis")
+named_graphs_path = Path("graphs")
 
 tab1, tab2, tab3 = st.tabs(["Load Patterns", "Renewable Strategy", "Peak Management"])
 
@@ -110,7 +111,7 @@ with tab2:
     """, unsafe_allow_html=True)
     
     # Show renewable contribution
-    renewable_path = graphs_path / "insights_renewable_contribution.png"
+    renewable_path = named_graphs_path / "insights_renewable_contribution.png"
     if renewable_path.exists():
         st.image(str(renewable_path), use_container_width=True)
         st.markdown(""" **Strategic Implications:**
@@ -130,7 +131,7 @@ with tab3:
     """, unsafe_allow_html=True)
     
     # Show peak analysis
-    peak_path = graphs_path / "insights_peak_analysis.png"
+    peak_path = named_graphs_path / "insights_peak_analysis.png"
     if peak_path.exists():
         st.image(str(peak_path), use_container_width=True)
         st.markdown(""" **Strategic Implications:**

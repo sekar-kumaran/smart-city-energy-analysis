@@ -38,7 +38,7 @@ st.markdown(rec_html, unsafe_allow_html=True)
 
 # Renewable contribution analysis
 section_heading("Renewable energy optimization", "Maximize clean energy utilization")
-graphs_path = Path("graphs/analysis")
+graphs_path = Path("graphs")
 renewable_path = graphs_path / "insights_renewable_contribution.png"
 if renewable_path.exists():
     st.image(str(renewable_path), use_container_width=True)

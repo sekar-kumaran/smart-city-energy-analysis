@@ -94,7 +94,7 @@ with st.spinner("Loading engineered features..."):
 
 # Feature correlation
 section_heading("Feature correlation analysis", "Relationship discovery")
-graphs_path = Path("graphs/analysis")
+graphs_path = Path("graphs")
 correlation_path = graphs_path / "feature_correlation.png"
 if correlation_path.exists():
     st.image(str(correlation_path), use_container_width=True)
