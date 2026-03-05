@@ -8,14 +8,16 @@ import pandas as pd
 import numpy as np
 import streamlit as st
 
-_DATASET_NAME = "smart_city_energy_dataset.csv"
+_DATASET_NAME = "cleaned_dataset.csv"
 _DATASET_PATH = Path(__file__).resolve().parents[1] / "data" / _DATASET_NAME
 
 
 def _ensure_dataset_exists() -> None:
     if not _DATASET_PATH.exists():
         raise FileNotFoundError(
-            f"Dataset {_DATASET_NAME} was not found at {_DATASET_PATH}. " "Double-check the data directory before launching the dashboard." )
+            "No dataset found. Expected 'smart_city_energy_dataset.csv' or "
+            f"'cloud_dataset.csv' inside {_DATA_DIR}."
+        )
 
 
 @st.cache_data(show_spinner=False)

@@ -14,8 +14,11 @@ venv/
 .ipynb_checkpoints
 
 # Data files
-data/*.csv
+data/smart_city_energy_dataset.csv
+data/smart_city_energy_dataset.csv.bak
+data/cloud_dataset.csv
 models/*.joblib
+models/*.pkl
 saved_models/*.pkl
 
 # OS files
